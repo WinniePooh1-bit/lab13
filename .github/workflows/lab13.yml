@@ -1,0 +1,88 @@
+name: Lab 13 test generation and coverage
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lab13:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate Pynguin tests
+        env:
+          PYNGUIN_DANGER_AWARE: "1"
+        run: |
+          find tests_pynguin -name 'test_*.py' -delete
+          pynguin --project-path . --module-name calc --output-path tests_pynguin --maximum-search-time 120
+          find tests_pynguin -maxdepth 2 -type f -print
+
+      - name: Run each test set and measure coverage
+        shell: bash
+        run: |
+          mkdir -p results
+          run_suite() {
+            local suite="$1"
+            local folder="$2"
+            set +e
+            pytest "$folder" -q \
+              --cov=calc \
+              --cov-branch \
+              --cov-report=term-missing \
+              --cov-report="json:results/$suite.json" \
+              > "results/$suite.txt" 2>&1
+            local status=$?
+            set -e
+            echo "$status" > "results/$suite.exit"
+            echo "$suite: pytest exit code $status"
+          }
+
+          run_suite pynguin tests_pynguin
+          run_suite hypothesis tests_hypothesis
+          run_suite ai1 tests_ai1
+          run_suite ai2 tests_ai2
+
+      - name: Summarize measured coverage
+        run: python scripts/collect_results.py
+
+      - name: Save generated tests and reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests_pynguin results README.md
+          if git diff --cached --quiet; then
+            echo "No generated changes to save."
+          else
+            git commit -m "Record generated tests and measured coverage"
+            git push
+          fi
+
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab13-test-results
+          path: |
+            results/
+            tests_pynguin/
+          if-no-files-found: warn
