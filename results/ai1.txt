@@ -1,0 +1,46 @@
+..............FFF                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_total_score_rejects_lab_above_forty[41] _________________
+
+lab_score = 41
+
+    @pytest.mark.parametrize("lab_score", [41, 45, 50])
+    def test_total_score_rejects_lab_above_forty(lab_score):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:47: Failed
+_________________ test_total_score_rejects_lab_above_forty[45] _________________
+
+lab_score = 45
+
+    @pytest.mark.parametrize("lab_score", [41, 45, 50])
+    def test_total_score_rejects_lab_above_forty(lab_score):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:47: Failed
+_________________ test_total_score_rejects_lab_above_forty[50] _________________
+
+lab_score = 50
+
+    @pytest.mark.parametrize("lab_score", [41, 45, 50])
+    def test_total_score_rejects_lab_above_forty(lab_score):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:47: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.18-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39     11     30      7    68%   41, 47, 52-56, 61, 63, 65, 67
+-----------------------------------------------------
+TOTAL        39     11     30      7    68%
+Coverage JSON written to file results/ai1.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_forty[41] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_forty[45] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_forty[50] - Failed: DID NOT RAISE <class 'ValueError'>
+3 failed, 14 passed in 0.11s
