@@ -1,11 +1,14 @@
-...........................                                              [100%]
+...........x.....x........                                               [100%]
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.11.18-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39      1     30      1    97%   53
+calc.py      39      0     30      0   100%
 -----------------------------------------------------
-TOTAL        39      1     30      1    97%
+TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/pynguin.json
-27 passed in 0.51s
+=========================== short test summary info ============================
+XFAIL tests_pynguin/test_calc.py::test_11
+XFAIL tests_pynguin/test_calc.py::test_17
+24 passed, 2 xfailed in 0.67s

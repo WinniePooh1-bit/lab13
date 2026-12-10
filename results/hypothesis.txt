@@ -42,4 +42,4 @@ Failing test case: test_total_score_rejects_lab_values_outside_the_documented_ra
 )
 
 You can reproduce this test case by temporarily adding @reproduce_failure('6.170.40', b'AEEp') as a decorator on your test function
-1 failed, 9 passed in 1.08s
+1 failed, 9 passed in 1.27s
