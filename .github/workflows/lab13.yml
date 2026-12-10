@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: lab13-main
+  cancel-in-progress: true
+
 jobs:
   lab13:
     if: github.actor != 'github-actions[bot]'
@@ -74,7 +78,18 @@ jobs:
             echo "No generated changes to save."
           else
             git commit -m "Record generated tests and measured coverage"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Could not push generated results after three attempts."
+                exit 1
+              fi
+              sleep 2
+            done
           fi
 
       - name: Upload test and coverage reports
