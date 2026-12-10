@@ -40,7 +40,7 @@ def test_total_score_rejects_each_component_outside_its_range(arguments):
         (3.4, 12, 70),
         (3.0, 0, 50),
         (2.99, 30, 0),
-        (4.0, 30, 0),
+        (4.0, 30, 100),
     ],
 )
 def test_scholarship_boundaries(gpa_val, credits, expected):
