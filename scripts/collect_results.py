@@ -25,22 +25,42 @@ def read_percentages(name):
     return f"{line_pct:.1f}%", f"{branch_pct:.1f}%"
 
 
-def read_status(name):
+def read_exit_code(name):
     status_file = RESULTS / f"{name}.exit"
     if not status_file.exists():
+        return None
+    return status_file.read_text(encoding="utf-8").strip()
+
+
+def read_bug_found(name):
+    status = read_exit_code(name)
+    if status is None:
         return "Ажиллуулаагүй"
-    status = status_file.read_text(encoding="utf-8").strip()
-    return "PASS" if status == "0" else "FAIL — нууц алдааг илрүүлсэн"
+    return "Тийм" if status != "0" else "Үгүй"
+
+
+def read_test_summary(name):
+    report = RESULTS / f"{name}.txt"
+    if not report.exists():
+        return "Ажиллуулаагүй"
+    lines = report.read_text(encoding="utf-8", errors="replace").splitlines()
+    for line in reversed(lines):
+        if " passed" in line and " in " in line:
+            return line.strip()
+    return "Тестийн нэгтгэл олдсонгүй"
 
 
 rows = []
 for name, label in SUITES:
     line_pct, branch_pct = read_percentages(name)
-    rows.append(f"| {label} | {line_pct} | {branch_pct} | {read_status(name)} |")
+    rows.append(
+        f"| {label} | {line_pct} | {branch_pct} | "
+        f"{read_bug_found(name)} | {read_test_summary(name)} |"
+    )
 
 table = "\n".join([
-    "| Арга | Line % | Branch % | Тестийн үр дүн |",
-    "|---|---:|---:|---|",
+    "| Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? | Тестийн үр дүн |",
+    "|---|---:|---:|---|---|",
     *rows,
 ])
 
