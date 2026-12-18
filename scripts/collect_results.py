@@ -8,7 +8,7 @@ SUITES = [
     ("pynguin", "Pynguin"),
     ("hypothesis", "Hypothesis"),
     ("ai1", "AI 1 — ChatGPT"),
-    ("ai2", "AI 2 — ChatGPT, өөр prompt"),
+    ("ai2", "AI 2 — Microsoft Copilot"),
 ]
 
 
