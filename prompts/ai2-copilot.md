@@ -1,10 +1,12 @@
 # Microsoft Copilot — хэрэглэгчийн өгсөн prompt ба код
 
 **AI туслах:** Microsoft Copilot (гаралтын файлын docstring-оор баталгаажсан).
-**Огноо:** 2026-12-18 (хэрэглэгчийн мэдээлснээр Dec 18).
-**Model/version:** Хэрэглэгчийн дамжуулсан мэдээлэлд байхгүй.
-**Гаралтын файл:** `tests_ai2/copilot_original.py`.
-**Ажиллуулах хувилбар:** `tests_ai2/test_calc_copilot.py`.
+**Model:** GPT-6 reasoning (хэрэглэгчийн мэдээлснээр Copilot өөрөө model нэрийг хэлсэн).
+**Version:** GPT-6 reasoning; тусдаа build/version дугаар тодорхойгүй.
+**Огноо:** 2026-12-18.
+**Copilot-ийн заасан output path:** `tests_ai2/test_calc.py`.
+**Репозиторт хадгалсан өөрчлөлтгүй эх хувь:** `tests_ai2/copilot_original.py`.
+**CI-д ажиллуулах хувилбар:** `tests_ai2/test_calc_copilot.py`.
 
 ## 1. Copilot-д эхэлж өгсөн мессеж
 
@@ -111,4 +113,4 @@ def total_score(att, lab, quiz1, quiz2, exam):
 
 Copilot-ийн үүсгэсэн pytest файлд эхний docstring нь “Microsoft Copilot-generated pytest tests for Lab 13 calc.py” гэж байна. Өөрчлөлтгүй хуулбар нь `tests_ai2/copilot_original.py`-д хадгалагдсан. CI-д ажиллуулах хувилбарт зөвхөн одоогийн кодын мэдэгдэж буй зөрүүг улаанаар үлдээхийн тулд `xfail(strict=True)` тэмдэглэгээ нэмсэн; анхны гаралтын файл өөрчлөгдөөгүй.
 
-Copilot-ийн загвар/хувилбарын нэр энэ харилцан дамжуулсан мэдээлэлд байхгүй. Тиймээс model/version-ийг таамаглан бичээгүй.
+Хэрэглэгчийн нэмэлт баталгаажуулалтаар Copilot-ийн тухайн үеийн харилцан ярианд model нэрийг **GPT-6 reasoning** гэж Copilot өөрөө мэдээлсэн. Тусдаа дотоод build ID эсвэл deployment version-ийг хэрэглэгч баталгаажуулах боломжгүй тул түүнийг тусад нь тодорхойгүй гэж тэмдэглэв.
