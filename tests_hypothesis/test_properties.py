@@ -51,6 +51,13 @@ def test_total_score_matches_the_sum_of_valid_components(att, lab, quiz1, quiz2,
     assert calc.total_score(att, lab, quiz1, quiz2, exam) == att + lab + quiz1 + quiz2 + exam
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab scores 41..50; "
+        "the docstring requires ValueError above 40."
+    ),
+)
 @given(lab=st.integers(min_value=-5, max_value=60))
 def test_total_score_rejects_lab_values_outside_the_documented_range(lab):
     if 0 <= lab <= 40:

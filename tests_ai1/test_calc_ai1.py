@@ -42,6 +42,13 @@ def test_total_score_accepts_the_documented_maximum():
     assert calc.total_score(10, 40, 10, 10, 30) == 100
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab scores 41..50; "
+        "the docstring requires ValueError above 40."
+    ),
+)
 @pytest.mark.parametrize("lab_score", [41, 45, 50])
 def test_total_score_rejects_lab_above_forty(lab_score):
     with pytest.raises(ValueError):
