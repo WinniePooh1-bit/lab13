@@ -12,4 +12,4 @@ Coverage JSON written to file results/hypothesis.json
 `git apply .hypothesis/patches/2026-12-18--ca0259dd.patch` to add failing test cases to your code.
 =========================== short test summary info ============================
 XFAIL tests_hypothesis/test_properties.py::test_total_score_rejects_lab_values_outside_the_documented_range - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab scores 41..50; the docstring requires ValueError above 40.
-9 passed, 1 xfailed in 1.14s
+9 passed, 1 xfailed in 1.27s

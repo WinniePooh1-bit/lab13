@@ -1,13 +1,16 @@
-......x....................                                              [100%]
+................................xxx......x                               [100%]
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.11.18-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39      2     30      2    94%   24, 49
+calc.py      39      0     30      0   100%
 -----------------------------------------------------
-TOTAL        39      2     30      2    94%
+TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/ai2.json
 =========================== short test summary info ============================
-XFAIL tests_ai2/test_calc_ai2.py::test_total_score_rejects_each_component_outside_its_range[arguments3] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab=41; the docstring requires ValueError above 40.
-26 passed, 1 xfailed in 0.13s
+XFAIL tests_ai2/test_calc_copilot.py::test_total_score_invalid_components[values3] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab values above 40; the docstring requires ValueError for lab > 40.
+XFAIL tests_ai2/test_calc_copilot.py::test_total_score_invalid_components[values4] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab values above 40; the docstring requires ValueError for lab > 40.
+XFAIL tests_ai2/test_calc_copilot.py::test_total_score_invalid_components[values5] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab values above 40; the docstring requires ValueError for lab > 40.
+XFAIL tests_ai2/test_calc_copilot.py::test_total_score_never_exceeds_100 - SPEC_MISMATCH_XFAIL: lab=41 is accepted at calc.py:62, so this input returns 101 instead of raising ValueError.
+38 passed, 4 xfailed in 0.17s
