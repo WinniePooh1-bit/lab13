@@ -1,4 +1,4 @@
-..........................                                               [100%]
+.........x...................                                            [100%]
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.11.18-final-0 _______________
 
@@ -8,4 +8,6 @@ calc.py      39      0     30      0   100%
 -----------------------------------------------------
 TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/pynguin.json
-26 passed in 0.92s
+=========================== short test summary info ============================
+XFAIL tests_pynguin/test_calc.py::test_9
+28 passed, 1 xfailed in 0.73s
