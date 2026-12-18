@@ -12,4 +12,4 @@ Coverage JSON written to file results/ai1.json
 XFAIL tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_forty[41] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab scores 41..50; the docstring requires ValueError above 40.
 XFAIL tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_forty[45] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab scores 41..50; the docstring requires ValueError above 40.
 XFAIL tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_forty[50] - SPEC_MISMATCH_XFAIL: calc.py line 62 accepts lab scores 41..50; the docstring requires ValueError above 40.
-35 passed, 3 xfailed in 0.22s
+35 passed, 3 xfailed in 0.23s
